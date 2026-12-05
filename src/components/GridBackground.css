@@ -1,0 +1,52 @@
+/* animatable radius for the center-out expansion */
+@property --grid-r { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+
+.grid-bg {
+  --cell: 28px;
+  --line: rgba(var(--ink-rgb), 0.12);
+  --mx: 50%;
+  --my: 50%;
+  --glow: 0;
+  --grid-r: 64%; /* resting value; also what browsers without @property support settle on */
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--paper);
+  animation: grid-expand 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both; /* starts with the intro grow */
+}
+/* 64% of the center-to-corner distance, so the fade ends well before the corners */
+@keyframes grid-expand { from { --grid-r: 0%; } to { --grid-r: 64%; } }
+
+.grid-bg::before,
+.grid-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: center;
+}
+
+/* base grid: solid near the center, fading out at the expanding edge */
+.grid-bg::before {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 calc(var(--grid-r) * 0.3), transparent var(--grid-r));
+  mask-image: radial-gradient(ellipse at center, #000 calc(var(--grid-r) * 0.3), transparent var(--grid-r));
+}
+
+/* glow: brighter lines around the cursor, clipped to the same visible area */
+.grid-bg::after {
+  --line: rgba(var(--ink-rgb), 0.38);
+  opacity: var(--glow);
+  transition: opacity 300ms ease;
+  filter: drop-shadow(0 0 2px rgba(var(--ink-rgb), 0.45));
+  -webkit-mask-image:
+    radial-gradient(circle 110px at var(--mx) var(--my), #000, transparent),
+    radial-gradient(ellipse at center, #000 calc(var(--grid-r) * 0.3), transparent var(--grid-r));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 110px at var(--mx) var(--my), #000, transparent),
+    radial-gradient(ellipse at center, #000 calc(var(--grid-r) * 0.3), transparent var(--grid-r));
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-bg { animation: none; --grid-r: 64%; }
+}

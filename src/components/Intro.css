@@ -1,0 +1,35 @@
+/* Timeline (keep in step with Hero.css, DialNav.css .dn-bar and GridBackground.css):
+   0–0.5s pill pops in · 0.9–1.9s border grows to the viewport, name fades · 1.15s+ hero slides in
+   · 1.9–2.4s frame fades out · 1.9s nav bar fades in */
+.intro {
+  position: fixed; inset: 0; z-index: 1200; pointer-events: none;
+  display: grid; place-items: center;
+}
+/* hides whatever the page restored to (non-home reloads) until the frame grows over it */
+.intro::before {
+  content: ''; position: absolute; inset: 0; background: var(--paper);
+  animation: intro-cover 900ms cubic-bezier(0.76, 0, 0.24, 1) 1000ms forwards;
+}
+.intro-frame {
+  position: relative;
+  box-sizing: border-box; width: 172px; height: 56px; border-radius: 999px;
+  border: 1px solid var(--hairline); background-color: var(--paper-raised);
+  display: grid; place-items: center; overflow: hidden;
+  animation:
+    intro-pop 500ms var(--ease-out) both,
+    intro-grow 1000ms cubic-bezier(0.76, 0, 0.24, 1) 900ms forwards,
+    intro-out 500ms ease 1900ms forwards;
+}
+.intro-text {
+  font: 700 22px/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); white-space: nowrap;
+  animation: intro-fade 400ms ease 900ms forwards;
+}
+.intro-dot { color: var(--steel); }
+
+@keyframes intro-pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes intro-grow {
+  to { width: 100vw; height: 100vh; border-radius: 0; background-color: transparent; border-color: rgba(var(--ink-rgb), 0.22); }
+}
+@keyframes intro-fade { to { opacity: 0; transform: scale(0.92); } }
+@keyframes intro-out { to { opacity: 0; } }
+@keyframes intro-cover { to { opacity: 0; } }

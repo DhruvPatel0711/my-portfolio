@@ -1,0 +1,74 @@
+/* full-bleed stage with the portrait centered and cropped head to mid torso; minimal copy at the left */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; color: var(--ink); }
+.hero-stage { position: absolute; inset: 0; }
+.hs, .hs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hs-canvas { touch-action: pan-y; }
+.hs-fallback { position: absolute; left: 50%; bottom: 0; height: 120%; translate: -50% 0; }
+/* soft fade into the next section */
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(transparent, var(--paper)); pointer-events: none; }
+
+.hero-copy {
+  position: absolute; z-index: 2; left: clamp(20px, 5vw, 80px); top: 26%;
+  pointer-events: none;
+}
+
+.hero-greeting { font: italic 500 clamp(22px, 2vw, 30px)/1.2 'Playfair Display', serif; color: var(--steel); margin-bottom: 14px; }
+.hero-title { font: 800 clamp(64px, 7vw, 112px)/1 var(--font-display); letter-spacing: -0.03em; text-transform: uppercase; }
+.hero-amp {
+  display: block; font: italic 600 clamp(66px, 7.2vw, 116px)/1.35 'Playfair Display', serif; text-transform: none; letter-spacing: 0;
+  /* background-clip:text only paints inside the element's box: make the box tall enough for descenders and
+     italic overhang, then pull the spacing back with negative margins so the layout is unchanged */
+  padding: 0 0.08em 0.04em 0; margin: -0.15em 0 -0.18em;
+}
+.shimmer {
+  background: linear-gradient(to right, var(--steel) 20%, var(--ink) 40%, var(--ink) 60%, var(--steel) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* up-next card (bottom right) */
+.hero-next {
+  position: absolute; z-index: 2; right: clamp(20px, 5vw, 80px); bottom: 56px; width: 176px; padding: 14px 14px 16px;
+  display: grid; gap: 8px; text-decoration: none; color: var(--ink);
+  border: 1px solid rgba(var(--ink-rgb), 0.28); border-radius: 12px;
+  background: rgba(var(--paper-rgb), 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.hero-next:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.hn-label { font: 500 9px/1 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--steel); }
+.hn-diagram { width: 100%; height: auto; margin: 2px 0 4px; }
+.hn-diagram line { stroke: rgba(var(--ink-rgb), 0.35); stroke-width: 1; stroke-dasharray: 2 2; }
+.hn-agent { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; animation: hn-pulse 2.6s ease-in-out infinite; }
+.hn-core { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.hn-core-dot { fill: var(--ink); }
+@keyframes hn-pulse { 50% { fill: rgba(var(--ink-rgb), 0.5); } }
+.hn-title { font: 700 15px/1.15 var(--font-display); letter-spacing: -0.01em; }
+.hn-sub { font-size: 11px; line-height: 1.4; color: var(--steel); }
+.hn-badge {
+  display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 4px; padding: 5px 9px; border-radius: 999px;
+  border: 1px solid rgba(var(--ink-rgb), 0.35); font: 600 9px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase;
+}
+.hn-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: hn-blink 1.6s ease-in-out infinite; }
+@keyframes hn-blink { 50% { opacity: 0.25; } }
+
+/* load intro: copy slides in while the intro frame grows (see Intro.css); the stage reveals itself in the shader */
+.hero-in { opacity: 0; transform: translateY(32px); animation: hero-in 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.hero-stage { animation-delay: 900ms; transform: none; }
+.hero-copy { animation-delay: 1250ms; }
+.hero-next { animation-delay: 1700ms; }
+@keyframes hero-in { to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .hero-copy { top: auto; bottom: 48px; left: 20px; right: 20px; }
+  .hero-title { font-size: 56px; }
+  .hero-amp { font-size: 60px; }
+  .hero-next { display: none; }
+  /* taller fade so the copy reads over the jacket */
+  .hero::after { height: 320px; background: linear-gradient(transparent, rgba(var(--paper-rgb), 0.9) 60%, var(--paper)); }
+  .hero-greeting { color: var(--ink); opacity: 0.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in { opacity: 1; transform: none; animation: none; }
+  .shimmer, .hn-agent, .hn-badge i { animation: none; }
+}

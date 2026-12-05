@@ -1,0 +1,15 @@
+/* hide the system cursor only when the custom one is active (fine pointer) */
+.has-cursor, .has-cursor * { cursor: none !important; }
+
+.cursor { position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity 200ms ease; }
+.cursor.is-visible { opacity: 1; }
+.cursor span {
+  position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%;
+  translate: -50% -50%;
+  background: #0a0a0a; border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), height 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 200ms ease, scale 120ms ease;
+}
+.cursor.is-hover span { width: 40px; height: 40px; background: rgba(10, 10, 10, 0.15); }
+.cursor.is-down span { scale: 0.82; }

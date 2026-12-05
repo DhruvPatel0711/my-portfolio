@@ -1,0 +1,169 @@
+:root {
+  /* monochrome: black background, white highlights */
+  color-scheme: dark;
+  --ink: #f4f4f4;
+  --ink-rgb: 244, 244, 244;
+  --steel: #8c8c8c;
+  --paper: #0a0a0a;
+  --paper-rgb: 10, 10, 10;
+  --paper-raised: #121212;
+  --hairline: #262626;
+  --gold: #ffffff;     /* index arc */
+  --gold-hi: #ffffff;
+  --hud: #ffffff;      /* sweep, reticle, core */
+  --hud-deep: #bdbdbd;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+/* ---------- Top bar ---------- */
+.dn-bar {
+  position: fixed; top: 24px; left: 0; right: 0; z-index: 1100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 40px; pointer-events: none;
+  animation: dn-bar-in 600ms ease 1900ms both; /* appears as the load intro ends */
+}
+@keyframes dn-bar-in { from { opacity: 0; transform: translateY(-8px); } }
+.dn-pill {
+  pointer-events: auto; height: 56px; border-radius: 999px;
+  background: var(--paper-raised); border: 1px solid var(--hairline); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: border-color 200ms ease;
+}
+.dn-pill:hover { border-color: var(--steel); }
+.dn-logo {
+  padding: 0 28px; text-decoration: none;
+  font: 700 20px/1 var(--font-display); letter-spacing: -0.02em;
+}
+.dn-dot { color: var(--steel); }
+.dn-menu { position: relative; width: 56px; padding: 0; cursor: pointer; }
+.dn-bars { display: flex; flex-direction: column; gap: 5px; transition: opacity 240ms ease, transform 320ms var(--ease-out); }
+.dn-bars span { display: block; width: 22px; height: 1.5px; border-radius: 2px; background: currentColor; }
+.dn-tri {
+  position: absolute; inset: 0; margin: auto; opacity: 0; transform: scale(0.4) rotate(-120deg);
+  transition: opacity 240ms ease, transform 420ms var(--ease-out);
+}
+.dn-tri path { fill: var(--hud-deep); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.dn-menu.is-open .dn-bars { opacity: 0; transform: scale(0.6); }
+.dn-menu.is-open .dn-tri { opacity: 1; transform: none; }
+.dn-menu:focus-visible, .dn-logo:focus-visible, .dn-label:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Backdrop ---------- */
+.dn-backdrop {
+  position: fixed; inset: 0; z-index: 1040;
+  background: rgba(var(--paper-rgb), 0.55);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity 400ms ease;
+}
+.dn-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+/* ---------- Arc labels (origin = dial center, vertical middle of right edge) ---------- */
+.dn-labels {
+  position: fixed; top: 50%; right: 0; width: 0; height: 0; z-index: 1051;
+  opacity: 0; transition: opacity 320ms ease;
+}
+.dn-labels.is-open { opacity: 1; }
+.dn-label {
+  position: absolute; white-space: nowrap; text-align: right; text-decoration: none; cursor: pointer;
+  transform-origin: 100% 50%;
+  font: 400 12.5px/1.6 var(--font-mono); letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--steel);
+  transition: right 640ms var(--ease-out), top 640ms var(--ease-out), transform 640ms var(--ease-out),
+    color 320ms ease, opacity 320ms ease;
+  will-change: right, top, transform;
+}
+.dn-label:not(.is-active) { opacity: 0.62; }
+.dn-label:not(.is-active):hover, .dn-label.is-hovered:not(.is-active) { opacity: 1; color: var(--ink); }
+.dn-text { display: inline-block; transform-origin: 100% 50%; transition: transform 320ms var(--ease-out); }
+.dn-label:not(.is-active):hover .dn-text,
+.dn-label.is-hovered:not(.is-active) .dn-text,
+.dn-label:not(.is-active):focus-visible .dn-text { transform: scale(1.12); }
+.dn-label.is-active {
+  font: 700 clamp(26px, 3.2vw, 40px)/1 var(--font-display); letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--ink);
+}
+
+.dn-num {
+  display: block; margin-bottom: 6px;
+  font: 400 10px/1 var(--font-mono); letter-spacing: 0.28em; text-transform: uppercase; color: var(--steel);
+}
+.dn-rule { display: block; height: 1px; margin-top: 10px; background: var(--hairline); }
+
+/* ---------- Dial (svg origin = dial center, 6px past the right edge) ---------- */
+.dn-dial {
+  position: fixed; top: 50%; right: -226px; z-index: 1050; width: 440px; height: 520px;
+  margin-top: -260px; /* half the height; a margin keeps the center on 50% when scaled on phones */
+  transform: translate(32px, 0); opacity: 0; pointer-events: none;
+  transition: transform 640ms var(--ease-out), opacity 400ms ease;
+}
+.dn-dial.is-open { transform: none; opacity: 1; }
+.dn-dial svg {
+  display: block; overflow: visible;
+  filter: drop-shadow(-18px 16px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 1px rgba(var(--ink-rgb), 0.06));
+}
+.dn-body { transform-origin: 0 0; transform: scale(0.94); transition: transform 640ms var(--ease-out); }
+.dn-dial.is-open .dn-body { transform: none; }
+
+/* bolts and section hexes spin in, staggered via inline transition-delay */
+.dn-bolt, .dn-item-bolt {
+  transform: scale(0) rotate(-90deg); opacity: 0;
+  transition: transform 520ms var(--ease-out), opacity 300ms ease;
+}
+.dn-dial.is-open .dn-bolt, .dn-dial.is-open .dn-item-bolt { transform: none; opacity: 1; }
+.dn-dial:not(.is-open) .dn-bolt, .dn-dial:not(.is-open) .dn-item-bolt { transition-delay: 0ms !important; }
+
+.dn-gear { transform-origin: 0 0; animation: dn-spin 78s linear infinite; }
+@keyframes dn-spin { to { transform: rotate(360deg); } }
+
+.dn-core { transform-origin: 0 0; transition: transform 640ms var(--ease-out); }
+
+.dn-readout { font: 400 9px var(--font-mono); letter-spacing: 2.4px; fill: var(--steel); opacity: 0.75; }
+
+.dn-items { transform-origin: 0 0; transition: transform 640ms var(--ease-out); }
+.dn-dial.is-open .dn-items { pointer-events: auto; }
+.dn-item { cursor: pointer; }
+.dn-hit { fill: transparent; }
+.dn-item-hex {
+  fill: var(--paper); stroke: var(--steel); stroke-width: 0.8;
+  transition: fill 220ms ease, stroke 220ms ease, stroke-width 220ms ease;
+}
+.dn-item:hover .dn-item-hex, .dn-item.is-hovered .dn-item-hex { fill: var(--paper-raised); stroke: var(--ink); stroke-width: 1.4; }
+.dn-item-dot { fill: var(--steel); transition: fill 220ms ease; }
+.dn-item.is-active .dn-item-dot { fill: var(--ink); }
+
+/* touch handle: a small half disc peeking from the right edge, centered on the dial's axis (top 50%);
+   hold + drag turns the dial, release navigates. ::before widens the touch target. */
+.dn-edge { display: none; }
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .dn-menu { display: none; }
+  .dn-edge {
+    display: grid; place-items: center; position: fixed; right: 0; top: 50%; z-index: 1100;
+    width: 22px; height: 44px; margin-top: -22px; border-radius: 22px 0 0 22px; /* radius = half the height: a true half disc */
+    background: var(--ink); color: var(--paper); opacity: 0.88;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    animation: dn-bar-in 600ms ease 1900ms both;
+    transition: opacity 200ms ease;
+  }
+  .dn-edge::before { content: ''; position: absolute; top: -20px; bottom: -20px; left: -22px; right: 0; }
+  .dn-edge svg { margin-left: -3px; transition: transform 260ms var(--ease-out); }
+  .dn-edge svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .dn-edge.is-open { opacity: 1; }
+  .dn-edge.is-open svg { transform: rotate(180deg); }
+  .dn-edge:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}
+
+@media (max-width: 640px) {
+  /* the dial and its label arc are drawn for desktop widths; shrink both together so labels stay on screen */
+  .dn-dial { scale: 0.78; }
+  .dn-labels { scale: 0.78; }
+  .dn-bar { padding: 0 20px; }
+  .dn-pill { height: 48px; }
+  .dn-menu { width: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dn-bar, .dn-edge { animation: none; }
+  .dn-gear { animation: none; }
+  .dn-label, .dn-items, .dn-core, .dn-dial, .dn-body, .dn-bolt, .dn-item-bolt, .dn-text, .dn-tri, .dn-bars { transition: none; }
+}

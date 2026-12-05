@@ -1,0 +1,60 @@
+.xp { max-width: 1200px; margin: 0 auto; padding: 140px 40px; }
+
+/* macOS-style window */
+.xp-win {
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  background: color-mix(in srgb, var(--paper-raised) 80%, transparent);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35), 0 2px 0 rgba(var(--ink-rgb), 0.04) inset;
+}
+.xp-bar {
+  position: relative; display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 16px;
+  border-bottom: 1px solid var(--hairline); background: rgba(var(--ink-rgb), 0.03);
+}
+.xp-lights { display: flex; gap: 8px; }
+.xp-lights i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.25); }
+.xp-lights i:nth-child(1) { background: #ff5f57; }
+.xp-lights i:nth-child(2) { background: #febc2e; }
+.xp-lights i:nth-child(3) { background: #28c840; }
+.xp-bar-title { position: absolute; left: 50%; translate: -50% 0; font: 600 13px/1 var(--font-display); color: var(--steel); }
+.xp-nav { display: flex; gap: 4px; }
+.xp-nav button {
+  display: grid; place-items: center; width: 28px; height: 26px; border-radius: 6px; cursor: pointer;
+  border: 0; background: transparent; color: var(--steel);
+}
+.xp-nav button:hover:not(:disabled) { background: rgba(var(--ink-rgb), 0.08); color: var(--ink); }
+.xp-nav button:disabled { opacity: 0.3; cursor: default; }
+.xp-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* horizontal track: columns along one shared line (no snap, so the wheel can drive it freely) */
+.xp-track {
+  list-style: none; position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 340px; gap: 32px;
+  overflow-x: auto; overscroll-behavior-x: contain; padding: 28px 28px 32px; scrollbar-width: none;
+}
+.xp-track::-webkit-scrollbar { display: none; }
+.xp-track:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.xp-item { position: relative; }
+
+/* the shared line: each column draws its own segment, so it spans the whole track */
+.xp-mark { position: relative; height: 14px; margin-bottom: 24px; }
+.xp-mark::before { content: ''; position: absolute; left: 0; right: -32px; top: 6px; height: 1px; background: var(--hairline); }
+.xp-item:last-child .xp-mark::before { right: 0; }
+.xp-mark i { position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
+
+.xp-dates { font: 600 15px/1.3 var(--font-display); color: var(--ink); }
+.xp-kind { margin-top: 4px; font-size: 13px; color: var(--steel); }
+.xp-role { margin-top: 18px; font: 700 21px/1.25 var(--font-display); letter-spacing: -0.01em; }
+.xp-org { margin-top: 6px; font-size: 14px; color: var(--steel); }
+.xp-summary { margin-top: 14px; font-size: 14px; line-height: 1.6; color: var(--ink); opacity: 0.9; }
+.xp-points { list-style: disc; margin: 10px 0 0 18px; display: grid; gap: 6px; }
+.xp-points li { font-size: 13px; line-height: 1.55; color: var(--steel); }
+.xp-points li::marker { color: rgba(var(--ink-rgb), 0.4); }
+.xp-skills { margin-top: 14px; font-size: 12px; color: var(--ink); opacity: 0.7; }
+
+@media (max-width: 800px) {
+  .xp { padding: 100px 18px; }
+  .xp-track { grid-auto-columns: 82%; gap: 24px; padding: 22px 20px 26px; }
+  .xp-mark::before { right: -24px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-track { scroll-behavior: auto; } }

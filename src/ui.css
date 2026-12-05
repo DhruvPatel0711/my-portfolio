@@ -1,0 +1,22 @@
+/* Shared UI primitives used across sections. Tokens come from DialNav.css :root. */
+
+/* slide up on every scroll-in, same easing as the hero intro; --d staggers siblings */
+.px-reveal { opacity: 0; transform: translateY(44px); }
+:root { --intro-wait: 1100ms; } /* reveals hold until the load intro ends; Intro adds .intro-done */
+:root.intro-done { --intro-wait: 0ms; }
+.px-reveal.is-in { animation: fade-up 1000ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--intro-wait) + var(--d, 0ms)) forwards; }
+@keyframes fade-up { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .px-reveal { opacity: 1; transform: none; } .px-reveal.is-in { animation: none; } }
+
+/* section header: big title on the left, one-line intro on the right, hairline under both */
+.sec-head {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px;
+  margin-bottom: 56px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline);
+}
+.sec-title { font: 700 clamp(44px, 6vw, 88px)/0.95 var(--font-display); letter-spacing: -0.045em; }
+.sec-lede { max-width: 42ch; color: var(--steel); font-size: 15px; line-height: 1.6; text-align: right; }
+
+@media (max-width: 900px) {
+  .sec-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 40px; }
+  .sec-lede { text-align: left; }
+}

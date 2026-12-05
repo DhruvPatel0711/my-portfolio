@@ -1,0 +1,44 @@
+.sk { max-width: 1280px; margin: 0 auto; padding: 140px 64px; }
+.sk-body { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+
+/* the cloud: fixed square stage, origin at its center, soft circular fade at the rim */
+.sk-cloud {
+  position: relative; height: 580px; overflow: hidden; touch-action: none; cursor: grab;
+  -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 55%, transparent 72%);
+}
+.sk-cloud:active { cursor: grabbing; }
+.sk-stage { position: absolute; inset: 0; transform-origin: 50% 50%; }
+/* touch screens: let vertical swipes scroll the page instead of being swallowed by the cloud */
+@media (pointer: coarse) { .sk-cloud { touch-action: pan-y; } }
+.sk-bubble {
+  position: absolute; left: 50%; top: 50%; border-radius: 50%; padding: 0;
+  display: grid; place-items: center; cursor: pointer; user-select: none;
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--paper-raised) 88%, var(--ink)), var(--paper-raised) 70%);
+  color: var(--ink); font: 600 18px/1 var(--font-display); letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), 0.08), 0 8px 20px rgba(0, 0, 0, 0.5);
+  will-change: transform; /* moved every frame from JS, so no transform transition */
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+.sk-bubble.is-on { background: radial-gradient(circle at 30% 25%, var(--ink), color-mix(in srgb, var(--ink) 78%, var(--paper)) 70%); color: var(--paper); border-color: var(--ink); }
+.sk-bubble:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.sk-panel { padding: 0 8px; background: transparent; }
+.sk-group { margin-top: 12px; font: 500 16px/1 var(--font-display); color: var(--steel); }
+.sk-name { font: 700 clamp(40px, 4.6vw, 68px)/1 var(--font-display); letter-spacing: -0.03em; }
+
+@media (max-width: 900px) {
+  .sk { padding: 100px 20px; }
+  .sk-body { grid-template-columns: 1fr; gap: 24px; }
+  .sk-cloud { height: 360px; }
+}
+.sk-panel-body { animation: sk-swap 360ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes sk-swap { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .sk-bubble { transition: none; } .sk-panel-body { animation: none; } }
+
+.sk-bubble svg { pointer-events: none; }
+.sk-logo {
+  width: 72px; height: 72px; margin-bottom: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: var(--paper);
+}
