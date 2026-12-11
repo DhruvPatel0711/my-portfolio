@@ -27,12 +27,12 @@ function Scramble({ text }) {
 }
 
 // Compact "up next" card at the bottom right, after the next-race card on landonorris.com, for the
-// agentic learning tutor. Diagram: a coordinator node linked to four specialist agents.
+// Ciara, a data analysis agent. Diagram: a coordinator node linked to four specialist agents.
 const AGENTS = [[14, 14], [86, 14], [14, 66], [86, 66]];
 
 function UpNext() {
   return (
-    <a className="hero-next hero-in" href="#projects" aria-label="Up next: Agentic Learning Tutor, coming soon">
+    <a className="hero-next hero-in" href="#projects" aria-label="Up next: Ciara, coming soon">
       <span className="hn-label">Up next</span>
       <svg className="hn-diagram" viewBox="0 0 100 80" aria-hidden="true">
         {AGENTS.map(([x, y]) => <line key={`l${x}${y}`} x1="50" y1="40" x2={x} y2={y} />)}
@@ -40,8 +40,8 @@ function UpNext() {
         <circle className="hn-core" cx="50" cy="40" r="8" />
         <circle className="hn-core-dot" cx="50" cy="40" r="2.6" />
       </svg>
-      <span className="hn-title">Agentic Learning Tutor</span>
-      <span className="hn-sub">AI agents that teach a topic step by step</span>
+      <span className="hn-title">Ciara</span>
+      <span className="hn-sub">An agent that analyses your data and shows its evidence</span>
       <span className="hn-badge"><i />Coming soon</span>
     </a>
   );

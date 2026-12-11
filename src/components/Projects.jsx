@@ -1,16 +1,28 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 import lawsOfPowerShot from '../../assets/projects/laws-of-power.png';
+import auroraShot from '../../assets/projects/aurora-home.webp';
+import auroraTour from '../../assets/projects/aurora-tour.mp4';
 import './Projects.css';
 
-// Top 3 projects (reworded).
+// Featured projects, newest first (reworded).
 const FEATURED = [
+  {
+    name: 'Aurora', kind: 'AI tutor that draws what it explains', year: '2026',
+    desc: 'A tutor that runs on your own computer. It answers from your notes with citations, draws an interactive diagram you can step through, quizzes you one question at a time and brings questions back before you forget them. A LangGraph agent decides when to search, quiz or draw, over pgvector and full text search.',
+    stat: 'Every diagram is checked against a schema before you see it, and the build is covered by 145 backend tests, 279 frontend unit tests and 24 browser tests.',
+    tags: ['FastAPI', 'LangGraph', 'PostgreSQL', 'pgvector', 'React', 'TypeScript', 'MCP'],
+    github: 'https://github.com/DhruvPatel0711/Aurora',
+    image: auroraShot,
+    video: auroraTour,
+  },
   {
     name: 'Laws of Power RAG', kind: 'Retrieval-augmented Q&A', year: '2026',
     desc: 'Ask a question, get an answer with citations from my own 28-document notes corpus. Local BGE embeddings in a persistent ChromaDB store feed a LangChain LCEL chain that only answers from retrieved evidence, with a fallback LLM if the main API fails. FastAPI backend, Streamlit front.',
     stat: 'Retrieval@10 hits 95.0% on a 60-question benchmark (68.3% at k=1), with failures split into "never retrieved" vs "retrieved but answered wrong".',
     tags: ['Python', 'LangChain LCEL', 'ChromaDB', 'BGE', 'FastAPI', 'Streamlit'],
-    github: 'https://github.com/DhruvPatel0711/laws-of-power-rag',
+    github: 'https://github.com/DhruvPatel0711/Notes-Assistant-RAG',
     image: lawsOfPowerShot,
   },
   {
@@ -18,7 +30,7 @@ const FEATURED = [
     desc: 'A healthcare platform run by a team of six AI agents rather than a single chatbot, each one dedicated to a different part of looking after your health.',
     stat: 'Core agents include a Symptom Checker, a Health Trend Analyst and a Report Explainer that turns medical reports into plain language.',
     tags: ['AI Agents', 'LLMs', 'Python', 'Healthcare'],
-    github: 'https://github.com/DhruvPatel0711',
+    github: 'https://github.com/DhruvPatel0711/lifesphere',
   },
   {
     name: 'POS Cafe', kind: 'Hackathon finalist · point of sale', year: '2026',
@@ -31,8 +43,10 @@ const FEATURED = [
 
 // Case-file panel: header (title, kind, year, link), then summary + outcome beside the media.
 function ProjectPanel({ p }) {
+  // looping video has no pause control, so reduced-motion users get a still one with controls instead
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
-    <Reveal as="article" className="pj-panel">
+    <Reveal as="article" className="pj-panel" id="pj-panel" role="tabpanel" aria-label={p.name}>
       <header className="pj-head">
         <div>
           <h3 className="pj-title">{p.name}</h3>
@@ -46,7 +60,9 @@ function ProjectPanel({ p }) {
         </div>
       </header>
       <div className="pj-media">
-        {p.image
+        {p.video
+          ? <video className="pj-shot" src={p.video} poster={p.image} autoPlay={!still} loop={!still} controls={still} muted playsInline preload="metadata" aria-label={`${p.name} walkthrough video`} />
+          : p.image
           ? <img className="pj-shot" src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
           : <div className="pj-cover" aria-hidden="true"><span>{p.name}</span></div>}
       </div>
@@ -63,6 +79,16 @@ function ProjectPanel({ p }) {
 }
 
 export default function Projects() {
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const onKey = (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + FEATURED.length) % FEATURED.length;
+    setActive(next);
+    e.currentTarget.children[next].focus();
+  };
   return (
     <section id="projects" className="pj">
       <header className="sec-head">
@@ -71,15 +97,40 @@ export default function Projects() {
           ML systems and full-stack products, each deployed past the notebook stage.
         </Reveal>
       </header>
-      <div className="pj-list">
-        {FEATURED.map((p) => <ProjectPanel key={p.name} p={p} />)}
+      {/* one panel at a time keeps the section short; a dynamic island over it picks which:
+          collapsed it names the current project, hover, focus or tap grows it into the full list */}
+      <div className="pj-stage">
+        <div
+          className={`pj-island ${open ? 'is-open' : ''}`} role="tablist" aria-label="Projects" onKeyDown={onKey}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+          onFocus={(e) => e.target.matches(':focus-visible') && setOpen(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+        >
+          {FEATURED.map((p, i) => (
+            <button key={p.name} type="button" role="tab" className="pj-tab" aria-selected={i === active}
+              aria-controls="pj-panel" tabIndex={i === active ? 0 : -1}
+              onClick={(e) => {
+                e.currentTarget.focus();
+                if (!open) return setOpen(true);
+                setActive(i);
+                setOpen(false);
+              }}>
+              {p.name}
+            </button>
+          ))}
+          <span className="pj-dots" aria-hidden="true">{FEATURED.map((p, i) => <i key={p.name} className={i === active ? 'on' : ''} />)}</span>
+        </div>
+        <div className="pj-list">
+          <ProjectPanel key={FEATURED[active].name} p={FEATURED[active]} />
+        </div>
       </div>
       <Reveal className="pj-soon">
         <span className="pj-soon-badge"><i />Coming soon</span>
-        <h3 className="pj-soon-title">Agentic Learning Tutor</h3>
+        <h3 className="pj-soon-title">Ciara</h3>
         <p className="pj-soon-desc">
-          My next build: a tutor made of cooperating AI agents that teaches a topic step by step and
-          adjusts to how you're doing. In the works now.
+          My next build: a data analyst that runs on your own machine. Drop in a spreadsheet, ask
+          questions, and get checked statistics, charts and reports that point back to the evidence.
         </p>
       </Reveal>
     </section>
