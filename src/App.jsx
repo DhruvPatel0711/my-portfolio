@@ -8,6 +8,7 @@ import Intro from './components/Intro';
 import Footer from './components/Footer';
 import About from './components/About';
 import Cursor from './components/Cursor';
+import Scrollbar from './components/Scrollbar';
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
       </main>
       <Footer />
       <Cursor />
+      <Scrollbar />
     </>
   );
 }
