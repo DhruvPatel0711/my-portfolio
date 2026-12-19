@@ -4,10 +4,24 @@ import Reveal from './Reveal';
 import lawsOfPowerShot from '../../assets/projects/laws-of-power.png';
 import auroraShot from '../../assets/projects/aurora-home.webp';
 import auroraTour from '../../assets/projects/aurora-tour.mp4';
+import ciaraShot from '../../assets/projects/ciara-chat.webp';
+import ciaraDemo from '../../assets/projects/ciara-demo.mp4';
 import './Projects.css';
+
+const SHOW_SOON = false;
 
 // Featured projects, newest first (reworded).
 const FEATURED = [
+  {
+    name: 'Ciara', kind: 'Data analysis and reporting agent', year: '2026',
+    desc: 'Upload a spreadsheet and Ciara profiles it into a data card, then answers your questions with real statistics and charts. Every figure in an answer is tied to the rows behind it, and reports export as HTML, PDF, Excel or Word. It runs locally, so your data stays on your machine.',
+    stat: 'A 63-task gold pack on seeded synthetic data runs inside the test suite, so answers are checked against known results.',
+    tags: ['FastAPI', 'LangGraph', 'DuckDB', 'Pandas', 'Plotly', 'React', 'TypeScript'],
+    github: 'https://github.com/DhruvPatel0711/Ciara',
+    image: ciaraShot,
+    video: ciaraDemo,
+    ratio: '16 / 9',
+  },
   {
     name: 'Aurora', kind: 'AI tutor that draws what it explains', year: '2026',
     desc: 'A tutor that runs on your own computer. It answers from your notes with citations, draws an interactive diagram you can step through, quizzes you one question at a time and brings questions back before you forget them. A LangGraph agent decides when to search, quiz or draw, over pgvector and full text search.',
@@ -16,6 +30,7 @@ const FEATURED = [
     github: 'https://github.com/DhruvPatel0711/Aurora',
     image: auroraShot,
     video: auroraTour,
+    ratio: '16 / 10',
   },
   {
     name: 'Laws of Power RAG', kind: 'Retrieval-augmented Q&A', year: '2026',
@@ -61,7 +76,7 @@ function ProjectPanel({ p }) {
       </header>
       <div className="pj-media">
         {p.video
-          ? <video className="pj-shot" src={p.video} poster={p.image} autoPlay={!still} loop={!still} controls={still} muted playsInline preload="metadata" aria-label={`${p.name} walkthrough video`} />
+          ? <video className="pj-shot" style={{ aspectRatio: p.ratio }} src={p.video} poster={p.image} autoPlay={!still} loop={!still} controls={still} muted playsInline preload="metadata" aria-label={`${p.name} walkthrough video`} />
           : p.image
           ? <img className="pj-shot" src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
           : <div className="pj-cover" aria-hidden="true"><span>{p.name}</span></div>}
@@ -125,14 +140,17 @@ export default function Projects() {
           <ProjectPanel key={FEATURED[active].name} p={FEATURED[active]} />
         </div>
       </div>
-      <Reveal className="pj-soon">
-        <span className="pj-soon-badge"><i />Coming soon</span>
-        <h3 className="pj-soon-title">Ciara</h3>
-        <p className="pj-soon-desc">
-          My next build: a data analyst that runs on your own machine. Drop in a spreadsheet, ask
-          questions, and get checked statistics, charts and reports that point back to the evidence.
-        </p>
-      </Reveal>
+      {/* Hidden until the next project is announced: set SHOW_SOON to true and edit the text. */}
+      {SHOW_SOON && (
+        <Reveal className="pj-soon">
+          <span className="pj-soon-badge"><i />Coming soon</span>
+          <h3 className="pj-soon-title">Ciara</h3>
+          <p className="pj-soon-desc">
+            My next build: a data analyst that runs on your own machine. Drop in a spreadsheet, ask
+            questions, and get checked statistics, charts and reports that point back to the evidence.
+          </p>
+        </Reveal>
+      )}
     </section>
   );
 }

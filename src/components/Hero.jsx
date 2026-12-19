@@ -30,6 +30,9 @@ function Scramble({ text }) {
 // Ciara, a data analysis agent. Diagram: a coordinator node linked to four specialist agents.
 const AGENTS = [[14, 14], [86, 14], [14, 66], [86, 66]];
 
+// Hidden until the next project is announced; set SHOW_UP_NEXT to true and edit the text below.
+const SHOW_UP_NEXT = false;
+
 function UpNext() {
   return (
     <a className="hero-next hero-in" href="#projects" aria-label="Up next: Ciara, coming soon">
@@ -60,7 +63,7 @@ export default function Hero() {
           <span className="hero-amp shimmer">Engineer</span>
         </h1>
       </div>
-      <UpNext />
+      {SHOW_UP_NEXT && <UpNext />}
     </section>
   );
 }
