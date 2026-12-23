@@ -1,5 +1,12 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import useInView from './useInView';
 import Reveal from './Reveal';
+import activity from '../data/contributions.json';
 import './About.css';
+
+// the chart is a big canvas component, so it loads after the page instead of with it
+const ContributionSkyline = lazy(() => import('./ContributionSkyline'));
+import './ContributionSkyline.css';
 
 // Short on purpose: one paragraph and the facts that matter (from the latest CV).
 const FACTS = [
@@ -8,6 +15,30 @@ const FACTS = [
   ['Based in', 'Ahmedabad, India'],
   ['Focus', 'RAG, model evaluation, agents'],
 ];
+
+// Flat grid until it scrolls into view, then it rises into the skyline by itself (and settles again when you leave).
+function Activity() {
+  const ref = useRef(null);
+  const inView = useInView(ref, '0px 0px -25% 0px');
+  // phones: just the chart, the stats row has no room
+  const [narrow, setNarrow] = useState(() => matchMedia('(max-width: 640px)').matches);
+  useEffect(() => {
+    const mq = matchMedia('(max-width: 640px)');
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return (
+    <div ref={ref} className="ab-activity">
+      <Suspense fallback={null}>
+        <ContributionSkyline
+          className="sk3d" data={activity.days} endDate={activity.end} palette="mono"
+          view={inView ? '3d' : '2d'} showToggle={false} showStats={!narrow} heightScale={1.8} duration={1500} footer={null}
+        />
+      </Suspense>
+    </div>
+  );
+}
 
 export default function About() {
   return (
@@ -25,6 +56,7 @@ export default function About() {
           ))}
         </Reveal>
       </div>
+      <Activity />
     </section>
   );
 }

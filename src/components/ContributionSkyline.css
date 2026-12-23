@@ -1,0 +1,19 @@
+/* ContributionSkyline is written with Tailwind utilities. Only theme tokens and the utilities it uses are pulled in
+   (no preflight reset, nothing else scanned), so the rest of the site is untouched. */
+@layer theme, base, utilities; /* same order as index.css, whichever file loads first */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./ContributionSkyline.tsx";
+
+/* the component reads shadcn-style tokens; map them to the site's */
+.sk3d {
+  --color-background: var(--paper-raised);
+  --color-foreground: var(--ink);
+  --color-border: var(--hairline);
+  --color-muted-foreground: var(--steel);
+  font-family: var(--font-display);
+  border-radius: 22px;
+  /* glossy card: faint top light and a soft drop shadow */
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 38%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}

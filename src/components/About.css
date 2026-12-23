@@ -7,6 +7,8 @@
 .ab-fact dt { font-size: 13px; color: var(--steel); }
 .ab-fact dd { font: 600 14px/1.4 var(--font-display); }
 
+.ab-activity { margin-top: 72px; min-height: 280px; }
+
 @media (max-width: 800px) {
   .ab { padding: 90px 18px; }
   .ab-body { grid-template-columns: 1fr; gap: 32px; }

@@ -1,4 +1,6 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* the reset sits in a low layer so layered utilities (ContributionSkyline.css) can still set padding and margin */
+@layer theme, base, utilities;
+@layer base { * { box-sizing: border-box; margin: 0; padding: 0; } }
 html, body { min-height: 100%; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
 /* no text selection or drag-ghosts anywhere on the site */
 html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
