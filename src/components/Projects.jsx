@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './Reveal';
 import lawsOfPowerShot from '../../assets/projects/laws-of-power.png';
@@ -96,6 +96,9 @@ function ProjectPanel({ p }) {
 export default function Projects() {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
+  const closeTimer = useRef(0);
+  // a short grace period so a stray pointer exit doesn't snap the island shut
+  const hold = (next) => { clearTimeout(closeTimer.current); if (next) setOpen(true); else closeTimer.current = setTimeout(() => setOpen(false), 280); };
   const onKey = (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!step) return;
@@ -117,8 +120,8 @@ export default function Projects() {
       <div className="pj-stage">
         <div
           className={`pj-island ${open ? 'is-open' : ''}`} role="tablist" aria-label="Projects" onKeyDown={onKey}
-          onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
-          onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && hold(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && hold(false)}
           onFocus={(e) => e.target.matches(':focus-visible') && setOpen(true)}
           onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
         >

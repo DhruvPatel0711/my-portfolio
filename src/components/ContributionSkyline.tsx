@@ -314,10 +314,11 @@ const toRGB = (color: string, fallback: RGB | null): RGB | null => {
   return [d[0], d[1], d[2]]
 }
 
+const rgba = (r: number, g: number, b: number, a: number) => "rgba(" + Math.round(Math.min(255, r)) + "," + Math.round(Math.min(255, g)) + "," + Math.round(Math.min(255, b)) + "," + a.toFixed(3) + ")"
 const rgbString = (r: number, g: number, b: number) => "rgb(" + Math.round(r) + "," + Math.round(g) + "," + Math.round(b) + ")"
 
 // Glossy faces: a vertical gradient over a side face, light at the top edge and darker toward the floor.
-const faceGrad = (ctx: CanvasRenderingContext2D, p: Float32Array, o: number, r: number, g: number, b: number, top: number, bot: number) => {
+const faceGrad = (ctx: CanvasRenderingContext2D, p: Float32Array, o: number, r: number, g: number, b: number, top: number, bot: number, aTop = 1, aBot = 1) => {
   let y0 = Infinity
   let y1 = -Infinity
   for (let k = 1; k < 8; k += 2) {
@@ -326,8 +327,8 @@ const faceGrad = (ctx: CanvasRenderingContext2D, p: Float32Array, o: number, r: 
     if (y > y1) y1 = y
   }
   const gr = ctx.createLinearGradient(0, y0, 0, y1)
-  gr.addColorStop(0, rgbString(r * top, g * top, b * top))
-  gr.addColorStop(1, rgbString(r * bot, g * bot, b * bot))
+  gr.addColorStop(0, rgba(r * top, g * top, b * top, aTop))
+  gr.addColorStop(1, rgba(r * bot, g * bot, b * bot, aBot))
   return gr
 }
 
