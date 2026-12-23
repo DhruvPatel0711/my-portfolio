@@ -30,7 +30,7 @@ const FEATURED = [
     github: 'https://github.com/DhruvPatel0711/Aurora',
     image: auroraShot,
     video: auroraTour,
-    ratio: '16 / 10',
+    ratio: '16 / 9',
   },
   {
     name: 'Laws of Power RAG', kind: 'Retrieval-augmented Q&A', year: '2026',
