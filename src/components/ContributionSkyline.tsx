@@ -509,6 +509,7 @@ export default function ContributionSkyline({
   const nf = React.useMemo(() => new Intl.NumberFormat(locale), [locale])
   const df = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" }), [locale])
   const dfy = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
+  const dfh = React.useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
   const dfl = React.useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
   const noun = (n: number) => (n === 1 ? unit : plural)
   const describe = (i: number) => {
@@ -1219,6 +1220,14 @@ export default function ContributionSkyline({
             </>
           )}
         </h3>
+        {/* Hovered, tapped or keyboard-focused day. Opacity only, so the header never reflows. */}
+        <span
+          aria-hidden="true"
+          className="ml-auto text-[13px] tabular-nums transition-opacity duration-150 motion-reduce:transition-none"
+          style={{ color: MUTED, opacity: active >= 0 && model.cells[active] ? 1 : 0 }}
+        >
+          {active >= 0 && model.cells[active] ? dfh.format(dayMs(model.cells[active].date)) : "\u00a0"}
+        </span>
         {showToggle && (
           <div
             role="group"
