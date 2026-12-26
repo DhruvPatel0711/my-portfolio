@@ -8,7 +8,7 @@ import ciaraShot from '../../assets/projects/ciara-chat.webp';
 import ciaraDemo from '../../assets/projects/ciara-demo.mp4';
 import './Projects.css';
 
-const SHOW_SOON = false;
+const SHOW_SOON = true;
 
 // Featured projects, newest first (reworded).
 const FEATURED = [
@@ -143,14 +143,14 @@ export default function Projects() {
           <ProjectPanel key={FEATURED[active].name} p={FEATURED[active]} />
         </div>
       </div>
-      {/* Hidden until the next project is announced: set SHOW_SOON to true and edit the text. */}
+      {/* Set SHOW_SOON to false to hide the coming-soon block. */}
       {SHOW_SOON && (
         <Reveal className="pj-soon">
           <span className="pj-soon-badge"><i />Coming soon</span>
-          <h3 className="pj-soon-title">Ciara</h3>
+          <h3 className="pj-soon-title">Nina</h3>
           <p className="pj-soon-desc">
-            My next build: a data analyst that runs on your own machine. Drop in a spreadsheet, ask
-            questions, and get checked statistics, charts and reports that point back to the evidence.
+            My next build: a RAG system with memory that runs on your own machine. Add papers and ask
+            questions to get cited answers, and tell it facts it keeps, with their dates and what they replaced.
           </p>
         </Reveal>
       )}
