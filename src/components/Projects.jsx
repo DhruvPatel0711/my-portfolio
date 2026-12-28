@@ -10,7 +10,7 @@ import ninaShot from '../../assets/projects/nina-ask.webp';
 import ninaDemo from '../../assets/projects/nina-demo.mp4';
 import './Projects.css';
 
-const SHOW_SOON = false;
+const SHOW_SOON = true;
 
 // Featured projects, newest first (reworded).
 const FEATURED = [
@@ -159,10 +159,10 @@ export default function Projects() {
       {SHOW_SOON && (
         <Reveal className="pj-soon">
           <span className="pj-soon-badge"><i />Coming soon</span>
-          <h3 className="pj-soon-title">Nina</h3>
+          <h3 className="pj-soon-title">Sova</h3>
           <p className="pj-soon-desc">
-            My next build: a RAG system with memory that runs on your own machine. Add papers and ask
-            questions to get cited answers, and tell it facts it keeps, with their dates and what they replaced.
+            My next build: a Windows assistant that runs on your own machine, offline. Say what you need or
+            type it, and it finds files, opens apps and browses the web, but shows the exact change and acts only after you click.
           </p>
         </Reveal>
       )}
