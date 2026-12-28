@@ -31,7 +31,7 @@ function Scramble({ text }) {
 const AGENTS = [[14, 14], [86, 14], [14, 66], [86, 66]];
 
 // Set SHOW_UP_NEXT to false to hide this card.
-const SHOW_UP_NEXT = true;
+const SHOW_UP_NEXT = false;
 
 function UpNext() {
   return (

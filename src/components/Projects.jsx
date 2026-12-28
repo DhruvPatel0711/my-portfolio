@@ -6,12 +6,24 @@ import auroraShot from '../../assets/projects/aurora-home.webp';
 import auroraTour from '../../assets/projects/aurora-tour.mp4';
 import ciaraShot from '../../assets/projects/ciara-chat.webp';
 import ciaraDemo from '../../assets/projects/ciara-demo.mp4';
+import ninaShot from '../../assets/projects/nina-ask.webp';
+import ninaDemo from '../../assets/projects/nina-demo.mp4';
 import './Projects.css';
 
-const SHOW_SOON = true;
+const SHOW_SOON = false;
 
 // Featured projects, newest first (reworded).
 const FEATURED = [
+  {
+    name: 'Nina', kind: 'RAG system with memory', year: '2026',
+    desc: 'Add your papers and ask questions. Every answer cites the passages it came from, and a click opens the PDF with the words marked. If the papers do not hold the answer, Nina refuses and shows the closest passages. Tell it a fact and it asks before remembering it, with the date and the note it replaced. It runs on your own computer.',
+    stat: 'On 173 public benchmark questions about 20 unseen papers, the right section is among the five read passages 90.8% of the time (95% interval 86.0 to 95.4).',
+    tags: ['FastAPI', 'SQLite', 'sqlite-vec', 'Ollama', 'Docling', 'React', 'TypeScript'],
+    github: 'https://github.com/DhruvPatel0711/Nina',
+    image: ninaShot,
+    video: ninaDemo,
+    ratio: '16 / 9',
+  },
   {
     name: 'Ciara', kind: 'Data analysis and reporting agent', year: '2026',
     desc: 'Upload a spreadsheet and Ciara profiles it into a data card, then answers your questions with real statistics and charts. Every figure in an answer is tied to the rows behind it, and reports export as HTML, PDF, Excel or Word. It runs locally, so your data stays on your machine.',
