@@ -1,0 +1,39 @@
+# Refreshes src/data/contributions.json daily. A changed file is committed to master, which Vercel then deploys.
+# Needs the repo secret CONTRIB_TOKEN: a personal access token with read:user. GitHub's own token cannot see
+# private activity, so without the secret the job stops and leaves the chart as it is.
+name: Refresh contributions
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh the snapshot
+        id: refresh
+        env:
+          GH_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::CONTRIB_TOKEN is not set, so the chart was not refreshed."
+            exit 0
+          fi
+          node scripts/contributions.mjs
+          echo "ran=true" >> "$GITHUB_OUTPUT"
+      - name: Commit if changed
+        if: steps.refresh.outputs.ran == 'true'
+        run: |
+          git diff --quiet src/data/contributions.json && exit 0
+          # Same identity as my own commits, so Vercel deploys the push.
+          git config user.name "DhruvPatel0711"
+          git config user.email "192692761+DhruvPatel0711@users.noreply.github.com"
+          git add src/data/contributions.json
+          git commit -m "Refresh contribution data"
+          git push
