@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import avatarUrl from '../../assets/avatar.webp';
-import photoUrl from '../../assets/portrait-cutout.webp';
+// The earlier avatar and photo are kept in assets/ (avatar.webp, portrait-cutout.webp) but are not used.
+// To switch back, point these two imports at them.
+import avatarUrl from '../../assets/portrait-2-avatar.webp';
+import photoUrl from '../../assets/portrait-2-cutout.webp';
 
 // Full-bleed WebGL2 hero stage, rebuilt after the landonorris.com hero:
 //  1. a grid background that the fluid field bends and lights up

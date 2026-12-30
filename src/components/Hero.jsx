@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import HeroStage from './HeroStage';
 import ErrorBoundary from './ErrorBoundary';
-import avatar from '../../assets/avatar.webp';
+import avatar from '../../assets/portrait-2-avatar.webp';
 import './Hero.css';
 
 // Full-bleed WebGL stage (contour background, avatar, liquid reveal of the real photo) with the
